@@ -18,6 +18,8 @@ simhub-ams2-racemgr/
 ├── build.ps1                                # Compiles both plugins using csc.exe
 ├── data/
 │   └── AgyAMS2RealNames.dat                 # Real-driver mapping database
+├── scripts/
+│   └── update-dat.ps1                       # Refreshes R/C/Q/T entries from AMS2 CustomAIDrivers XMLs
 └── src/
     ├── Agy.AMS2RealNames/
     │   └── AgyAMS2RealNames.cs
@@ -51,3 +53,17 @@ Optional parameters:
 - `-SimHubDir "C:\Program Files (x86)\SimHub"` — Custom SimHub installation path
 - `-DatPath "E:\github\race_mgr\src\main\resources\AgyAMS2RealNames.dat"` — Override `.dat` source path (defaults to `data\AgyAMS2RealNames.dat`)
 - `-FriendsPackDir "D:\bkp\asm2_custom\SimHub"` — Also copy built DLLs to a distribution folder
+
+## Updating `AgyAMS2RealNames.dat`
+
+When you install or update AMS2 Custom AI driver packs in `UserData\CustomAIDrivers\*.xml`, refresh `data\AgyAMS2RealNames.dat` (preserving `L`, `D`, and `M` entries):
+
+```powershell
+.\scripts\update-dat.ps1
+```
+
+To also copy the updated `.dat` into `race_mgr`:
+
+```powershell
+.\scripts\update-dat.ps1 -SyncToRaceMgr
+```
