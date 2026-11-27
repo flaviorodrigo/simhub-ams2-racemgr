@@ -67,3 +67,11 @@ To also copy the updated `.dat` into `race_mgr`:
 ```powershell
 .\scripts\update-dat.ps1 -SyncToRaceMgr
 ```
+
+## GitHub Actions (Self-Hosted Windows Runner)
+
+Because the plugins reference proprietary SimHub assemblies (`GameReaderCommon.dll`, `SimHub.Plugins.dll`), [build.yml](.github/workflows/build.yml) runs on a `[self-hosted, windows]` runner:
+
+1. In GitHub, open **Settings → Actions → Runners → New self-hosted runner (Windows)** and follow the setup commands on your Windows PC where SimHub is installed.
+2. Every branch push / PR builds both DLLs via `.\build.ps1` and uploads them as workflow artifacts.
+3. Pushing a `v*` tag (e.g. `v1.0.0`) automatically publishes a GitHub Release with both compiled `.dll` files attached.

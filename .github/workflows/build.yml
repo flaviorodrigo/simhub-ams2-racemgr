@@ -1,0 +1,38 @@
+name: Build SimHub Plugins
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build & Package Plugins
+    runs-on: [self-hosted, windows]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile SimHub plugins
+        shell: powershell
+        run: .\build.ps1
+
+      - name: Upload plugin DLLs
+        uses: actions/upload-artifact@v4
+        with:
+          name: simhub-ams2-plugins
+          path: dist/*.dll
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Agy.AMS2RealNames.Plugin.dll
+            dist/Agy.AMS2SpRecorder.Plugin.dll
+          generate_release_notes: true
